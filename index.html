@@ -5,44 +5,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101c2c">
-  <meta name="description" content="Gravity Fitness Club, Gym & Yoga Centre in Ram Nagar, Nawada, Bihar. Strength training, yoga, Zumba, cardio and personal fitness programs.">
+
+  <meta name="description" content="Gravity Fitness Club, Gym & Yoga Centre in Ram Nagar, Nawada, Bihar. Strength training, yoga, Zumba, cardio and fitness programs.">
+
   <title>Gravity Fitness Club | Gym & Yoga Centre — Nawada</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --navy: #101c2c;
-      --navy-2: #17283d;
+      --navy-dark: #091422;
+      --navy-light: #17283d;
       --gold: #c7a45c;
       --gold-light: #e3ca91;
       --cream: #f7f5f0;
-      --white: #fff;
+      --white: #ffffff;
       --ink: #182333;
       --muted: #7d8490;
       --line: #e8e5de;
-      --shadow: 0 18px 55px rgba(16,28,44,.10);
+
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
+
+      --shadow: 0 18px 55px rgba(16,28,44,.10);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
     body {
       font-family: var(--sans);
       color: var(--ink);
       background: var(--cream);
       overflow-x: hidden;
     }
-    a { text-decoration: none; color: inherit; }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    img { display: block; width: 100%; }
-    .container { width: min(1160px, 90%); margin: auto; }
 
-    /* Header */
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* =================================
+       HEADER
+    ================================= */
+
     .header {
       position: sticky;
       top: 0;
@@ -51,34 +91,39 @@
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255,255,255,.08);
     }
+
     .nav {
       height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       color: white;
     }
+
     .brand-mark {
-      width: 42px;
-      height: 42px;
+      width: 43px;
+      height: 43px;
       border: 1px solid var(--gold);
       color: var(--gold-light);
       display: grid;
       place-items: center;
       font-family: var(--serif);
-      font-size: 24px;
+      font-size: 25px;
       border-radius: 50%;
     }
+
     .brand-name {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.5px;
     }
+
     .brand-name small {
       display: block;
       color: var(--gold-light);
@@ -87,27 +132,40 @@
       font-weight: 500;
       margin-top: 3px;
     }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 31px;
+      gap: 30px;
       color: #e5e8ed;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
     }
-    .nav-links a:hover { color: var(--gold-light); }
-    .nav-cta, .btn-gold {
+
+    .nav-links a {
+      transition: color .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
       background: var(--gold);
       color: var(--navy);
       font-weight: 800;
-      padding: 13px 20px;
-      border-radius: 3px;
-      transition: .25s;
+      font-size: 11px;
+      letter-spacing: .7px;
+      padding: 14px 20px;
+      border-radius: 2px;
+      transition: .3s;
     }
-    .nav-cta:hover, .btn-gold:hover {
+
+    .nav-cta:hover {
       background: var(--gold-light);
       transform: translateY(-2px);
     }
+
     .menu-btn {
       display: none;
       border: 1px solid rgba(255,255,255,.2);
@@ -119,34 +177,349 @@
       font-size: 22px;
     }
 
-    /* Hero */
-    .hero {
-      background: var(--navy);
-      color: white;
-      padding: 74px 0 82px;
+    /* =================================
+       PREMIUM HERO
+    ================================= */
+
+    .hero-premium {
+      min-height: 690px;
       position: relative;
+      display: flex;
+      align-items: center;
       overflow: hidden;
+      background: var(--navy);
+      padding: 85px 0 105px;
+      isolation: isolate;
     }
-    .hero::before {
-      content: "";
+
+    .hero-background {
       position: absolute;
-      width: 520px;
-      height: 520px;
-      border: 1px solid rgba(199,164,92,.13);
-      border-radius: 50%;
-      right: -190px;
-      top: -250px;
+      inset: 0;
+      z-index: -3;
     }
-    .hero-grid {
+
+    .hero-background img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: .22;
+      filter: grayscale(35%);
+      animation: backgroundReveal 1.8s ease both;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(
+          90deg,
+          #101c2c 0%,
+          rgba(16,28,44,.97) 38%,
+          rgba(16,28,44,.76) 70%,
+          rgba(16,28,44,.62) 100%
+        ),
+        linear-gradient(
+          0deg,
+          #101c2c 0%,
+          transparent 40%
+        );
+    }
+
+    .hero-premium-content {
       display: grid;
-      grid-template-columns: 1fr 1.02fr;
+      grid-template-columns: 1fr .88fr;
       align-items: center;
       gap: 65px;
       position: relative;
+      z-index: 2;
     }
-    .eyebrow {
+
+    .hero-copy-area {
+      animation: heroTextIn 1s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag-line {
+      height: 1px;
+      width: 35px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      color: white;
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      font-weight: 500;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-title .hero-title-last {
+      color: white;
+    }
+
+    .hero-description {
+      max-width: 460px;
+      margin-top: 25px;
+      color: #b8c2ce;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-primary-btn,
+    .hero-secondary-btn {
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 21px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: .3s ease;
+    }
+
+    .hero-primary-btn {
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .hero-primary-btn span {
+      font-size: 18px;
+      transition: transform .3s;
+    }
+
+    .hero-primary-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(199,164,92,.18);
+    }
+
+    .hero-primary-btn:hover span {
+      transform: translate(3px,-3px);
+    }
+
+    .hero-secondary-btn {
+      color: white;
+      border: 1px solid rgba(255,255,255,.3);
+    }
+
+    .hero-secondary-btn:hover {
+      color: var(--gold-light);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .hero-bottom-info {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      margin-top: 55px;
+    }
+
+    .hero-rating,
+    .hero-location {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rating-stars {
+      color: var(--gold-light);
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .hero-bottom-info strong {
+      color: white;
+      font-size: 17px;
+      letter-spacing: .5px;
+    }
+
+    .hero-bottom-info small {
+      color: #8e9aaa;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-info-divider {
+      height: 42px;
+      width: 1px;
+      background: rgba(255,255,255,.2);
+    }
+
+    /* Hero image */
+
+    .hero-visual {
+      position: relative;
+      padding: 15px 30px 25px 0;
+      animation: heroVisualIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .hero-image-frame {
+      height: 475px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(227,202,145,.35);
+      background: #202d3d;
+    }
+
+    .hero-image-frame::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255,255,255,.25);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-main-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.75) contrast(1.05);
+      animation: heroImageZoom 8s ease-in-out infinite alternate;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 0;
+      left: -35px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: var(--cream);
+      padding: 17px 21px;
+      min-width: 235px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+      animation: floatingCardIn .9s .8s ease both;
+    }
+
+    .floating-icon {
+      height: 40px;
+      width: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: #9c793b;
+      font-family: var(--serif);
+      font-size: 23px;
+    }
+
+    .hero-floating-card strong {
+      display: block;
       font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--navy);
+    }
+
+    .hero-floating-card small {
+      display: block;
+      margin-top: 5px;
+      color: #7b8490;
+      font-size: 8px;
+      letter-spacing: 1.3px;
+    }
+
+    .hero-vertical-text {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      color: rgba(255,255,255,.65);
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    .hero-bottom-line {
+      position: absolute;
+      bottom: 24px;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      justify-content: space-between;
+      color: #8d9aaa;
+      font-size: 9px;
+      letter-spacing: 2px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 17px;
+    }
+
+    .hero-bottom-line a {
+      color: var(--gold-light);
+      transition: .25s;
+    }
+
+    .hero-bottom-line a:hover {
+      letter-spacing: 3px;
+    }
+
+    /* =================================
+       GENERAL SECTIONS
+    ================================= */
+
+    section:not(.hero-premium) {
+      padding: 90px 0;
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    .section-head.center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.15;
+      margin: 15px 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -154,125 +527,45 @@
       align-items: center;
       gap: 12px;
     }
+
     .eyebrow::before {
       content: "";
       width: 30px;
       height: 1px;
       background: var(--gold);
     }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
-    .hero h1 {
-      font-size: clamp(44px, 5.5vw, 72px);
-      line-height: 1.08;
-      margin: 23px 0;
-      letter-spacing: -1.5px;
-    }
-    .hero h1 span { color: var(--gold-light); font-style: italic; }
-    .hero-copy {
-      color: #c0c8d2;
-      font-size: 15px;
-      line-height: 1.9;
-      max-width: 480px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 32px;
-    }
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,.35);
-      color: white;
-      padding: 13px 20px;
-      border-radius: 3px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .25s;
-    }
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-top: 38px;
-      padding-top: 23px;
-      border-top: 1px solid rgba(255,255,255,.12);
-    }
-    .hero-meta strong {
-      display: block;
-      color: white;
-      font-size: 21px;
-    }
-    .hero-meta span {
-      color: #aeb8c5;
-      font-size: 11px;
-      letter-spacing: .5px;
-    }
-    .hero-photo-wrap { position: relative; }
-    .hero-photo {
-      height: 440px;
-      object-fit: cover;
-      border-radius: 3px;
-      filter: saturate(.82);
-    }
-    .photo-caption {
-      position: absolute;
-      bottom: 18px;
-      left: 18px;
-      background: rgba(16,28,44,.9);
-      padding: 14px 18px;
-      border-left: 2px solid var(--gold);
-      color: white;
-      font-size: 12px;
-      letter-spacing: .5px;
-    }
-    .photo-caption small {
-      display: block;
-      color: var(--gold-light);
-      font-size: 9px;
-      letter-spacing: 2px;
-      margin-bottom: 5px;
+
+    .dark-text {
+      color: var(--navy);
     }
 
-    /* Section common */
-    section { padding: 90px 0; }
-    .section-head {
-      max-width: 650px;
-      margin-bottom: 42px;
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
     }
-    .section-head.center { text-align: center; margin-inline: auto; }
-    .section-head.center .eyebrow { justify-content: center; }
-    .section-head h2 {
-      font-size: clamp(34px, 4vw, 48px);
-      line-height: 1.15;
-      margin: 15px 0;
-    }
-    .section-head p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-    .dark-text { color: var(--navy); }
 
-    /* About */
+    /* =================================
+       ABOUT
+    ================================= */
+
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 70px;
       align-items: center;
     }
+
     .about-image {
       position: relative;
       padding: 0 25px 25px 0;
     }
+
     .about-image img {
       height: 420px;
       object-fit: cover;
       border-radius: 3px;
     }
+
     .about-image::after {
       content: "";
       position: absolute;
@@ -283,23 +576,27 @@
       border: 1px solid var(--gold);
       z-index: -1;
     }
+
     .about-content h2 {
       font-size: clamp(34px, 4vw, 48px);
       line-height: 1.15;
       margin: 16px 0 20px;
     }
+
     .about-content p {
       color: #68717e;
       font-size: 14px;
       line-height: 1.9;
       margin-bottom: 16px;
     }
+
     .feature-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 15px;
       margin-top: 25px;
     }
+
     .feature {
       display: flex;
       gap: 10px;
@@ -307,6 +604,7 @@
       font-size: 12px;
       font-weight: 700;
     }
+
     .feature i {
       width: 25px;
       height: 25px;
@@ -315,59 +613,97 @@
       color: var(--gold);
       border: 1px solid #e6d8b7;
       font-style: normal;
+      font-size: 10px;
     }
 
-    /* Programs */
-    .programs { background: #fff; }
+    /* =================================
+       PROGRAMS
+    ================================= */
+
+    .programs {
+      background: white;
+    }
+
     .program-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
+
     .program-card {
       padding: 30px 27px;
       border: 1px solid var(--line);
       background: white;
-      transition: .3s;
+      transition: .35s ease;
       min-height: 205px;
+      position: relative;
+      overflow: hidden;
     }
+
+    .program-card::after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      width: 0;
+      background: var(--gold);
+      left: 0;
+      bottom: 0;
+      transition: width .35s;
+    }
+
     .program-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-5px);
+      border-color: #d9c391;
+      transform: translateY(-6px);
       box-shadow: var(--shadow);
     }
+
+    .program-card:hover::after {
+      width: 100%;
+    }
+
     .program-number {
       color: var(--gold);
       font-size: 11px;
       letter-spacing: 2px;
       font-weight: 800;
     }
+
     .program-card h3 {
       font-size: 23px;
       margin: 18px 0 10px;
     }
+
     .program-card p {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.8;
     }
 
-    /* Schedule */
-    .schedule-section { background: var(--cream); }
+    /* =================================
+       SCHEDULE & AMENITIES
+    ================================= */
+
+    .schedule-section {
+      background: var(--cream);
+    }
+
     .schedule-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 25px;
     }
+
     .info-panel {
       background: white;
       border: 1px solid var(--line);
       padding: 34px;
     }
+
     .info-panel h3 {
       font-size: 27px;
       margin-bottom: 24px;
     }
+
     .time-row {
       display: flex;
       justify-content: space-between;
@@ -376,14 +712,26 @@
       border-bottom: 1px solid var(--line);
       font-size: 13px;
     }
-    .time-row:last-child { border-bottom: 0; }
-    .time-row span:first-child { font-weight: 700; }
-    .time-row span:last-child { color: #737c89; text-align: right; }
+
+    .time-row:last-child {
+      border-bottom: 0;
+    }
+
+    .time-row span:first-child {
+      font-weight: 700;
+    }
+
+    .time-row span:last-child {
+      color: #737c89;
+      text-align: right;
+    }
+
     .amenity-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 17px 12px;
     }
+
     .amenity {
       display: flex;
       align-items: center;
@@ -391,6 +739,7 @@
       font-size: 12px;
       color: #566171;
     }
+
     .amenity b {
       width: 30px;
       height: 30px;
@@ -401,54 +750,84 @@
       font-size: 11px;
     }
 
-    /* Gallery */
+    /* =================================
+       GALLERY
+    ================================= */
+
     .gallery-grid {
       display: grid;
       grid-template-columns: 1.3fr 1fr 1fr;
       grid-template-rows: 205px 205px;
       gap: 14px;
     }
+
     .gallery-item {
       overflow: hidden;
       position: relative;
       background: #e5e2da;
       cursor: pointer;
     }
-    .gallery-item:first-child { grid-row: span 2; }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
     .gallery-item img {
       height: 100%;
       object-fit: cover;
-      transition: transform .5s;
+      transition: transform .6s ease;
     }
-    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
     .gallery-item::after {
       content: "VIEW PHOTO";
       position: absolute;
       inset: auto 0 0;
-      padding: 15px;
+      padding: 18px;
       color: white;
       font-size: 10px;
       letter-spacing: 2px;
-      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      background: linear-gradient(transparent, rgba(0,0,0,.75));
       opacity: 0;
-      transition: .25s;
+      transition: .3s;
     }
-    .gallery-item:hover::after { opacity: 1; }
 
-    /* Visit */
-    .visit-section { background: var(--navy); color: white; }
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* =================================
+       VISIT & CONTACT
+    ================================= */
+
+    .visit-section {
+      background: var(--navy);
+      color: white;
+    }
+
     .visit-grid {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
       gap: 65px;
       align-items: start;
     }
-    .visit-section .section-head h2 { color: white; }
-    .visit-section .section-head p { color: #aeb8c5; }
+
+    .visit-section .section-head h2 {
+      color: white;
+    }
+
+    .visit-section .section-head p {
+      color: #aeb8c5;
+    }
+
     .contact-line {
       padding: 17px 0;
       border-bottom: 1px solid rgba(255,255,255,.12);
     }
+
     .contact-line small {
       display: block;
       color: var(--gold-light);
@@ -456,48 +835,73 @@
       letter-spacing: 2px;
       margin-bottom: 7px;
     }
-    .contact-line a, .contact-line span {
+
+    .contact-line a,
+    .contact-line span {
       color: #f0f1f3;
       font-size: 14px;
       line-height: 1.7;
     }
+
+    .contact-line a:hover {
+      color: var(--gold-light);
+    }
+
     .social-links {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 25px;
     }
+
     .social-links a {
       border: 1px solid rgba(255,255,255,.22);
       padding: 10px 13px;
       color: white;
       font-size: 11px;
       border-radius: 2px;
+      transition: .25s;
     }
+
     .social-links a:hover {
       border-color: var(--gold);
       color: var(--gold-light);
+      transform: translateY(-2px);
     }
+
     .form-panel {
       background: white;
       color: var(--ink);
       padding: 35px;
       border-radius: 3px;
     }
-    .form-panel h3 { font-size: 29px; margin-bottom: 8px; }
+
+    .form-panel h3 {
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
     .form-panel > p {
       color: var(--muted);
       font-size: 12px;
       margin-bottom: 25px;
+      line-height: 1.7;
     }
-    .form-group { margin-bottom: 17px; }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
     .form-group label {
       display: block;
       font-size: 11px;
       font-weight: 800;
       margin-bottom: 8px;
     }
-    .form-group input, .form-group select, .form-group textarea {
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       border: 1px solid #e2e3e5;
       background: #fbfbfa;
@@ -506,11 +910,20 @@
       color: var(--ink);
       border-radius: 2px;
       font-size: 13px;
+      transition: border-color .25s;
     }
+
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--gold); }
-    .form-group textarea { min-height: 95px; resize: vertical; }
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
     .form-submit {
       width: 100%;
       border: 0;
@@ -518,44 +931,70 @@
       background: var(--gold);
       color: var(--navy);
       font-weight: 800;
+      font-size: 11px;
+      letter-spacing: .8px;
       border-radius: 2px;
-      transition: .25s;
+      transition: .3s;
     }
-    .form-submit:hover { background: var(--gold-light); }
 
-    /* Footer */
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* =================================
+       FOOTER
+    ================================= */
+
     footer {
       background: #0a1421;
       color: #9ba5b2;
       padding: 25px 0;
       font-size: 11px;
     }
+
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 15px;
     }
-    footer strong { color: white; letter-spacing: 1px; }
 
-    /* Lightbox */
+    footer strong {
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    /* =================================
+       LIGHTBOX
+    ================================= */
+
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 300;
-      background: rgba(5,10,17,.94);
+      background: rgba(5,10,17,.95);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 25px;
+      opacity: 0;
+      transition: opacity .3s;
     }
-    .lightbox.active { display: flex; }
+
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
     .lightbox img {
       max-width: 100%;
       max-height: 85vh;
       width: auto;
       object-fit: contain;
+      animation: lightboxIn .3s ease both;
     }
+
     .lightbox-close {
       position: absolute;
       top: 20px;
@@ -566,23 +1005,162 @@
       font-size: 35px;
     }
 
-    /* Mobile bottom bar */
-    .mobile-bar { display: none; }
+    /* =================================
+       MOBILE ACTION BAR
+    ================================= */
 
-    @media(max-width: 900px) {
-      .nav-links { gap: 17px; }
-      .hero-grid { gap: 35px; }
-      .hero-photo { height: 390px; }
-      .about-grid { gap: 40px; }
-      .visit-grid { gap: 35px; }
+    .mobile-bar {
+      display: none;
     }
 
+    /* =================================
+       SCROLL REVEAL
+    ================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .program-card.reveal:nth-child(2),
+    .gallery-item.reveal:nth-child(2) {
+      transition-delay: .1s;
+    }
+
+    .program-card.reveal:nth-child(3),
+    .gallery-item.reveal:nth-child(3) {
+      transition-delay: .2s;
+    }
+
+    .program-card.reveal:nth-child(4) {
+      transition-delay: .1s;
+    }
+
+    .program-card.reveal:nth-child(5) {
+      transition-delay: .2s;
+    }
+
+    .program-card.reveal:nth-child(6) {
+      transition-delay: .3s;
+    }
+
+    /* =================================
+       KEYFRAME ANIMATIONS
+    ================================= */
+
+    @keyframes heroTextIn {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroVisualIn {
+      from {
+        opacity: 0;
+        transform: translateX(45px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes heroImageZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    @keyframes floatingCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes backgroundReveal {
+      from { opacity: 0; }
+      to { opacity: .22; }
+    }
+
+    @keyframes lightboxIn {
+      from {
+        opacity: 0;
+        transform: scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* =================================
+       TABLET
+    ================================= */
+
+    @media(max-width: 900px) {
+      .nav-links {
+        gap: 17px;
+      }
+
+      .hero-premium-content {
+        gap: 35px;
+      }
+
+      .hero-image-frame {
+        height: 410px;
+      }
+
+      .about-grid {
+        gap: 40px;
+      }
+
+      .visit-grid {
+        gap: 35px;
+      }
+    }
+
+    /* =================================
+       MOBILE
+    ================================= */
+
     @media(max-width: 720px) {
-      html { scroll-padding-top: 72px; }
-      .container { width: 90%; }
-      .nav { height: 68px; }
-      .menu-btn { display: block; }
-      .nav-cta { display: none; }
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .container {
+        width: 90%;
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
       .nav-links {
         display: none;
         position: absolute;
@@ -590,41 +1168,115 @@
         left: 0;
         right: 0;
         background: var(--navy);
-        padding: 20px 5% 25px;
+        padding: 15px 5% 25px;
         flex-direction: column;
         align-items: flex-start;
         gap: 0;
         border-top: 1px solid rgba(255,255,255,.1);
       }
-      .nav-links.open { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        animation: heroTextIn .25s ease both;
+      }
+
       .nav-links a {
         width: 100%;
-        padding: 13px 0;
+        padding: 14px 0;
         border-bottom: 1px solid rgba(255,255,255,.08);
       }
-      .hero { padding: 55px 0 60px; }
-      .hero-grid, .about-grid, .schedule-grid, .visit-grid {
+
+      .hero-premium {
+        padding: 60px 0 90px;
+      }
+
+      .hero-premium-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero-copy-area {
+        max-width: 650px;
+      }
+
+      .hero-title {
+        font-size: 57px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .hero-bottom-info {
+        margin-top: 38px;
+        gap: 18px;
+      }
+
+      .hero-visual {
+        width: min(100%, 520px);
+        margin: auto;
+        padding-right: 15px;
+      }
+
+      .hero-image-frame {
+        height: 370px;
+      }
+
+      .hero-bottom-line {
+        font-size: 8px;
+      }
+
+      section:not(.hero-premium) {
+        padding: 65px 0;
+      }
+
+      .about-grid,
+      .schedule-grid,
+      .visit-grid {
         grid-template-columns: 1fr;
       }
-      .hero-grid { gap: 35px; }
-      .hero h1 { font-size: 48px; }
-      .hero-photo { height: 310px; }
-      .hero-meta { gap: 18px; }
-      .hero-meta strong { font-size: 18px; }
-      section { padding: 65px 0; }
-      .about-image img { height: 310px; }
-      .program-grid { grid-template-columns: 1fr 1fr; }
-      .program-card { padding: 23px 18px; min-height: 190px; }
-      .program-card h3 { font-size: 20px; }
-      .info-panel { padding: 25px 20px; }
+
+      .about-image img {
+        height: 310px;
+      }
+
+      .program-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .program-card {
+        padding: 23px 18px;
+        min-height: 190px;
+      }
+
+      .program-card h3 {
+        font-size: 20px;
+      }
+
+      .info-panel {
+        padding: 25px 20px;
+      }
+
       .gallery-grid {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: 210px 150px 150px;
         gap: 9px;
       }
-      .gallery-item:first-child { grid-column: span 2; grid-row: auto; }
-      .form-panel { padding: 27px 20px; }
-      .footer-inner { flex-direction: column; text-align: center; }
+
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .form-panel {
+        padding: 27px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
       .mobile-bar {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -636,40 +1288,113 @@
         background: white;
         box-shadow: 0 -5px 25px rgba(0,0,0,.1);
       }
+
       .mobile-bar a {
         padding: 15px 10px;
         text-align: center;
         font-size: 12px;
         font-weight: 800;
       }
-      .mobile-bar a:first-child { background: var(--navy); color: white; }
-      .mobile-bar a:last-child { background: var(--gold); color: var(--navy); }
-      footer { padding-bottom: 85px; }
+
+      .mobile-bar a:first-child {
+        background: var(--navy);
+        color: white;
+      }
+
+      .mobile-bar a:last-child {
+        background: var(--gold);
+        color: var(--navy);
+      }
+
+      footer {
+        padding-bottom: 85px;
+      }
     }
 
     @media(max-width: 420px) {
-      .brand-name { font-size: 14px; }
-      .hero h1 { font-size: 42px; }
-      .hero-meta { gap: 12px; }
-      .hero-meta strong { font-size: 16px; }
-      .hero-meta span { font-size: 9px; }
-      .program-grid { grid-template-columns: 1fr; }
-      .program-card { min-height: auto; }
-      .feature-list { gap: 13px 8px; }
-      .feature { font-size: 11px; }
-      .amenity-grid { gap: 15px 7px; }
-      .amenity { font-size: 11px; }
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .hero-title {
+        font-size: 49px;
+      }
+
+      .hero-bottom-info {
+        gap: 13px;
+      }
+
+      .hero-bottom-info strong {
+        font-size: 15px;
+      }
+
+      .hero-bottom-info small {
+        font-size: 8px;
+      }
+
+      .hero-image-frame {
+        height: 320px;
+      }
+
+      .hero-floating-card {
+        left: -8px;
+        min-width: 210px;
+        padding: 13px 15px;
+      }
+
+      .program-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-card {
+        min-height: auto;
+      }
+
+      .feature-list {
+        gap: 13px 8px;
+      }
+
+      .feature {
+        font-size: 11px;
+      }
+
+      .amenity-grid {
+        gap: 15px 7px;
+      }
+
+      .amenity {
+        font-size: 11px;
+      }
+    }
+
+    /* ACCESSIBILITY */
+    @media(prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="header">
     <div class="container nav">
+
       <a href="#home" class="brand">
         <div class="brand-mark">G</div>
+
         <div class="brand-name">
           GRAVITY
           <small>FITNESS CLUB</small>
@@ -685,251 +1410,508 @@
         <a href="#contact">Contact</a>
       </nav>
 
-      <a class="nav-cta" href="#contact">JOIN THE CLUB</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <a href="#contact" class="nav-cta">JOIN THE CLUB</a>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >☰</button>
+
     </div>
   </header>
 
+
   <main>
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Gym & Yoga Centre · Nawada</div>
-          <h1>Strength.<br><span>Balance.</span><br>Better You.</h1>
-          <p class="hero-copy">
-            Build strength, improve your fitness and find your balance.
-            Start your fitness journey with Gravity Fitness Club.
+
+    <!-- PREMIUM HERO -->
+    <section class="hero-premium" id="home">
+
+      <div class="hero-background">
+        <img
+          src="https://img.magicpin.com/4937051_store_images_3.webp"
+          alt=""
+          fetchpriority="high"
+          referrerpolicy="no-referrer"
+        >
+      </div>
+
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-premium-content">
+
+        <div class="hero-copy-area">
+
+          <div class="hero-tag">
+            <span class="hero-tag-line"></span>
+            FITNESS & WELLNESS · NAWADA
+          </div>
+
+          <h1 class="hero-title">
+            Discover Your
+            <span>Stronger</span>
+            <span class="hero-title-last">Self.</span>
+          </h1>
+
+          <p class="hero-description">
+            More than a workout. A space to build strength,
+            improve balance and create a healthier lifestyle.
+            Your journey starts here.
           </p>
 
-          <div class="hero-actions">
-            <a href="#contact" class="btn-gold">RESERVE A SESSION</a>
-            <a href="tel:+917903965183" class="btn-outline">CALL THE CLUB</a>
+          <div class="hero-buttons">
+
+            <a href="#contact" class="hero-primary-btn">
+              EXPLORE MEMBERSHIP
+              <span>↗</span>
+            </a>
+
+            <a href="tel:+917903965183" class="hero-secondary-btn">
+              CALL THE CLUB
+            </a>
+
           </div>
 
-          <div class="hero-meta">
-            <div><strong>4.7/5</strong><span>MEMBER RATING</span></div>
-            <div><strong>182+</strong><span>GOOGLE REVIEWS</span></div>
-            <div><strong>6</strong><span>FITNESS PROGRAMS</span></div>
+          <div class="hero-bottom-info">
+
+            <div class="hero-rating">
+              <div class="rating-stars">★★★★★</div>
+              <strong>4.7 / 5</strong>
+              <small>MEMBER RATING</small>
+            </div>
+
+            <div class="hero-info-divider"></div>
+
+            <div class="hero-location">
+              <strong>RAM NAGAR</strong>
+              <small>NAWADA, BIHAR</small>
+            </div>
+
           </div>
         </div>
 
-        <div class="hero-photo-wrap">
-          <img
-            class="hero-photo"
-            src="https://img.magicpin.com/4937051_store_images_3.webp"
-            alt="Gravity Fitness Club workout floor"
-            loading="eager"
-            referrerpolicy="no-referrer"
-            onerror="this.style.display='none';this.parentElement.classList.add('image-failed')"
-          >
-          <div class="photo-caption">
-            <small>TRAIN WITH PURPOSE</small>
-            Your Fitness. Your Journey.
+
+        <div class="hero-visual">
+
+          <div class="hero-image-frame">
+            <img
+              src="https://img.magicpin.com/4937051_store_images_0.webp"
+              alt="Gravity Fitness Club training area"
+              class="hero-main-image"
+              fetchpriority="high"
+              referrerpolicy="no-referrer"
+            >
           </div>
+
+          <div class="hero-floating-card">
+
+            <div class="floating-icon">G</div>
+
+            <div>
+              <strong>GRAVITY FITNESS</strong>
+              <small>YOUR FITNESS DESTINATION</small>
+            </div>
+
+          </div>
+
+          <div class="hero-vertical-text">
+            STRENGTH · BALANCE · DISCIPLINE
+          </div>
+
         </div>
+
       </div>
+
+      <div class="hero-bottom-line">
+        <span>MOVE WITH PURPOSE</span>
+        <a href="#about">SCROLL TO DISCOVER ↓</a>
+      </div>
+
     </section>
 
-    <!-- About -->
+
+    <!-- ABOUT -->
     <section id="about">
+
       <div class="container about-grid">
+
         <div class="about-image">
           <img
             src="https://img.magicpin.com/4937051_store_images_0.webp"
-            alt="Members training at Gravity Fitness Club"
+            alt="Gravity Fitness Club interior"
             loading="lazy"
             referrerpolicy="no-referrer"
           >
         </div>
 
         <div class="about-content">
-          <div class="eyebrow dark-text">Welcome to Gravity</div>
+
+          <div class="eyebrow dark-text">
+            Welcome to Gravity
+          </div>
+
           <h2>A Place to Build a Stronger You.</h2>
+
           <p>
-            Gravity Fitness Club is a local fitness destination in Ram Nagar,
-            Nawada, bringing strength training, cardio and group fitness
-            together under one roof.
+            Gravity Fitness Club is a local fitness destination
+            in Ram Nagar, Nawada, bringing strength training,
+            cardio and group fitness together under one roof.
           </p>
+
           <p>
-            Whether you are beginning your fitness journey or working toward
-            a new goal, find a routine that fits your lifestyle.
+            Whether you are beginning your fitness journey
+            or working toward a new goal, find a routine
+            that fits your lifestyle.
           </p>
 
           <div class="feature-list">
+
             <div class="feature"><i>01</i> Strength Training</div>
             <div class="feature"><i>02</i> Cardio Zone</div>
             <div class="feature"><i>03</i> Yoga Sessions</div>
             <div class="feature"><i>04</i> Group Fitness</div>
             <div class="feature"><i>05</i> Free Wi-Fi</div>
             <div class="feature"><i>06</i> Free Parking</div>
+
           </div>
+
         </div>
       </div>
+
     </section>
 
-    <!-- Programs -->
+
+    <!-- PROGRAMS -->
     <section class="programs" id="programs">
+
       <div class="container">
+
         <div class="section-head center">
-          <div class="eyebrow dark-text">What We Offer</div>
+
+          <div class="eyebrow dark-text">
+            What We Offer
+          </div>
+
           <h2>Find Your Way to Fitness.</h2>
-          <p>Explore our fitness programs and choose the training style that works for you.</p>
+
+          <p>
+            Explore our fitness programs and choose
+            the training style that works for you.
+          </p>
+
         </div>
 
         <div class="program-grid">
+
           <article class="program-card">
             <div class="program-number">01 / STRENGTH</div>
             <h3>Bodybuilding & Strength</h3>
-            <p>Structured strength workouts and resistance training for your fitness goals.</p>
+            <p>
+              Structured strength workouts and resistance
+              training for your fitness goals.
+            </p>
           </article>
 
           <article class="program-card">
             <div class="program-number">02 / FITNESS</div>
             <h3>Weight Management</h3>
-            <p>Fitness routines designed around weight management and personal progress.</p>
+            <p>
+              Fitness routines designed around weight
+              management and personal progress.
+            </p>
           </article>
 
           <article class="program-card">
             <div class="program-number">03 / CARDIO</div>
             <h3>Cardio Zone</h3>
-            <p>Cardio-based workouts to support stamina and overall fitness.</p>
+            <p>
+              Cardio-based workouts to support stamina
+              and overall fitness.
+            </p>
           </article>
 
           <article class="program-card">
             <div class="program-number">04 / WELLNESS</div>
             <h3>Yoga</h3>
-            <p>Hatha Yoga and post-natal yoga sessions for balance and mobility.</p>
+            <p>
+              Hatha Yoga and post-natal yoga sessions
+              for balance and mobility.
+            </p>
           </article>
 
           <article class="program-card">
             <div class="program-number">05 / GROUP</div>
             <h3>Zumba & Aerobics</h3>
-            <p>Group movement sessions that bring energy and variety to your routine.</p>
+            <p>
+              Group movement sessions that bring energy
+              and variety to your routine.
+            </p>
           </article>
 
           <article class="program-card">
             <div class="program-number">06 / MEMBERSHIP</div>
             <h3>Membership & Offers</h3>
-            <p>Ask the club about membership options and seasonal offers.</p>
+            <p>
+              Ask the club about membership options
+              and seasonal offers.
+            </p>
           </article>
+
         </div>
       </div>
+
     </section>
 
-    <!-- Schedule -->
+
+    <!-- SCHEDULE -->
     <section class="schedule-section" id="schedule">
+
       <div class="container">
+
         <div class="section-head">
-          <div class="eyebrow dark-text">Plan Your Visit</div>
+
+          <div class="eyebrow dark-text">
+            Plan Your Visit
+          </div>
+
           <h2>Opening Hours & Facilities.</h2>
-          <p>Plan your workout around the club's regular schedule.</p>
+
+          <p>
+            Plan your workout around the club's regular schedule.
+          </p>
+
         </div>
 
         <div class="schedule-grid">
-          <div class="info-panel">
-            <h3>Weekly Schedule</h3>
-            <div class="time-row"><span>Monday – Saturday</span><span>5:00 AM – 10:00 AM</span></div>
-            <div class="time-row"><span>Evening Session</span><span>3:00 PM – 10:00 PM</span></div>
-            <div class="time-row"><span>Sunday</span><span>4:00 PM – 7:00 PM</span></div>
-            <div class="time-row"><span>Training Mode</span><span>On-site Classes Only</span></div>
-          </div>
 
           <div class="info-panel">
+
+            <h3>Weekly Schedule</h3>
+
+            <div class="time-row">
+              <span>Monday – Saturday</span>
+              <span>5:00 AM – 10:00 AM</span>
+            </div>
+
+            <div class="time-row">
+              <span>Evening Session</span>
+              <span>3:00 PM – 10:00 PM</span>
+            </div>
+
+            <div class="time-row">
+              <span>Sunday</span>
+              <span>4:00 PM – 7:00 PM</span>
+            </div>
+
+            <div class="time-row">
+              <span>Training Mode</span>
+              <span>On-site Classes Only</span>
+            </div>
+
+          </div>
+
+
+          <div class="info-panel">
+
             <h3>Club Amenities</h3>
+
             <div class="amenity-grid">
+
               <div class="amenity"><b>01</b> Free Wi-Fi</div>
               <div class="amenity"><b>02</b> Filtered Water</div>
               <div class="amenity"><b>03</b> Clean Washroom</div>
               <div class="amenity"><b>04</b> Free Parking</div>
               <div class="amenity"><b>05</b> Google Pay</div>
               <div class="amenity"><b>06</b> Rubber-Matted Floor</div>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <!-- Gallery -->
+
+    <!-- GALLERY -->
     <section id="gallery">
+
       <div class="container">
+
         <div class="section-head center">
-          <div class="eyebrow dark-text">Inside Gravity</div>
+
+          <div class="eyebrow dark-text">
+            Inside Gravity
+          </div>
+
           <h2>A Look Inside the Club.</h2>
-          <p>Explore the workout space and fitness community at Gravity Fitness Club.</p>
+
+          <p>
+            Explore the workout space and fitness community
+            at Gravity Fitness Club.
+          </p>
+
         </div>
 
         <div class="gallery-grid">
+
           <div class="gallery-item">
-            <img src="https://img.magicpin.com/4937051_store_images_4.webp"
-              alt="Gravity Fitness Club community" loading="lazy"
-              referrerpolicy="no-referrer">
+            <img
+              src="https://img.magicpin.com/4937051_store_images_4.webp"
+              alt="Gravity Fitness Club"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
           </div>
+
           <div class="gallery-item">
-            <img src="https://img.magicpin.com/4937051_store_images_1.webp"
-              alt="Group fitness session" loading="lazy"
-              referrerpolicy="no-referrer">
+            <img
+              src="https://img.magicpin.com/4937051_store_images_1.webp"
+              alt="Gravity fitness session"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
           </div>
+
           <div class="gallery-item">
-            <img src="https://img.magicpin.com/4937051_store_images_2.webp"
-              alt="Gym workout equipment" loading="lazy"
-              referrerpolicy="no-referrer">
+            <img
+              src="https://img.magicpin.com/4937051_store_images_2.webp"
+              alt="Gym equipment"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
           </div>
+
           <div class="gallery-item">
-            <img src="https://img.magicpin.com/4937051_store_images_3.webp"
-              alt="Gym training floor" loading="lazy"
-              referrerpolicy="no-referrer">
+            <img
+              src="https://img.magicpin.com/4937051_store_images_3.webp"
+              alt="Gym training floor"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
           </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <!-- Contact -->
+
+    <!-- CONTACT -->
     <section class="visit-section" id="contact">
+
       <div class="container visit-grid">
+
         <div>
+
           <div class="section-head">
-            <div class="eyebrow">Visit Gravity</div>
+
+            <div class="eyebrow">
+              Visit Gravity
+            </div>
+
             <h2>Take the First Step.</h2>
-            <p>Have a question about programs, membership or timings? Contact the club directly.</p>
+
+            <p>
+              Have a question about programs, membership
+              or timings? Contact the club directly.
+            </p>
+
           </div>
+
 
           <div class="contact-line">
             <small>ADDRESS</small>
-            <span>Opposite Nawada Sadar Block, Above Jail Restaurant, Ram Nagar, Nawada, Bihar 805110</span>
+            <span>
+              Opposite Nawada Sadar Block,
+              Above Jail Restaurant, Ram Nagar,
+              Nawada, Bihar 805110
+            </span>
           </div>
 
           <div class="contact-line">
             <small>PHONE / WHATSAPP</small>
-            <a href="tel:+917903965183">+91 79039 65183</a>
+            <a href="tel:+917903965183">
+              +91 79039 65183
+            </a>
           </div>
 
           <div class="contact-line">
             <small>EMAIL</small>
-            <a href="mailto:gravityfitness370@gmail.com">gravityfitness370@gmail.com</a>
+            <a href="mailto:gravityfitness370@gmail.com">
+              gravityfitness370@gmail.com
+            </a>
           </div>
+
 
           <div class="social-links">
-            <a href="https://www.facebook.com/gravitygymnawada/" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://www.instagram.com/gravity_gym_nawada/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.youtube.com/channel/UCDRHcGyYfuWpTazbzkPpCxg" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Gravity+Fitness+Club+Ram+Nagar+Nawada+Bihar" target="_blank" rel="noopener">Google Maps</a>
-            <a href="https://search.google.com/local/writereview?placeid=ChIJ8ZzdIVz_8jkRlw6qZVKbs30" target="_blank" rel="noopener">Write a Review</a>
+
+            <a
+              href="https://www.facebook.com/gravitygymnawada/"
+              target="_blank"
+              rel="noopener"
+            >Facebook</a>
+
+            <a
+              href="https://www.instagram.com/gravity_gym_nawada/"
+              target="_blank"
+              rel="noopener"
+            >Instagram</a>
+
+            <a
+              href="https://www.youtube.com/channel/UCDRHcGyYfuWpTazbzkPpCxg"
+              target="_blank"
+              rel="noopener"
+            >YouTube</a>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Gravity+Fitness+Club+Ram+Nagar+Nawada+Bihar"
+              target="_blank"
+              rel="noopener"
+            >Google Maps</a>
+
+            <!-- Replace with the exact Google Business Profile review link if needed -->
+            <a
+              href="https://search.google.com/local/writereview?placeid=ChIJ8ZzdIVz_8jkRlw6qZVKbs30"
+              target="_blank"
+              rel="noopener"
+            >Write a Review</a>
+
           </div>
+
         </div>
 
+
+        <!-- WHATSAPP ENQUIRY FORM -->
         <div class="form-panel">
+
           <h3>Enquire About Membership</h3>
-          <p>Fill in your details and continue the conversation on WhatsApp.</p>
+
+          <p>
+            Fill in your details and continue the conversation
+            with the club on WhatsApp.
+          </p>
 
           <form id="enquiryForm">
+
             <div class="form-group">
               <label for="fullName">FULL NAME</label>
-              <input id="fullName" type="text" placeholder="Enter your name" required>
+              <input
+                id="fullName"
+                type="text"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+              >
             </div>
 
             <div class="form-group">
               <label for="program">SELECT PROGRAM</label>
+
               <select id="program" required>
                 <option value="">Choose a program</option>
                 <option>Bodybuilding & Strength</option>
@@ -943,6 +1925,7 @@
 
             <div class="form-group">
               <label for="timeSlot">PREFERRED TIME SLOT</label>
+
               <select id="timeSlot" required>
                 <option value="">Choose a time</option>
                 <option>Morning — 5 AM to 10 AM</option>
@@ -953,55 +1936,126 @@
 
             <div class="form-group">
               <label for="message">MESSAGE</label>
-              <textarea id="message" placeholder="Tell us what you would like to know..."></textarea>
+
+              <textarea
+                id="message"
+                placeholder="Tell us what you would like to know..."
+              ></textarea>
             </div>
 
-            <button type="submit" class="form-submit">SEND ENQUIRY ON WHATSAPP</button>
+            <button type="submit" class="form-submit">
+              SEND ENQUIRY ON WHATSAPP
+            </button>
+
           </form>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
-  <!-- Footer -->
+
+  <!-- FOOTER -->
   <footer>
+
     <div class="container footer-inner">
-      <div><strong>GRAVITY FITNESS CLUB</strong> · Gym & Yoga Centre</div>
-      <div>Ram Nagar, Nawada, Bihar · © 2026 Gravity Fitness Club<span id="year"></span></div>
+
+      <div>
+        <strong>GRAVITY FITNESS CLUB</strong>
+        · Gym & Yoga Centre
+      </div>
+
+      <div>
+        Ram Nagar, Nawada, Bihar · ©
+        <span id="year"></span>
+      </div>
+
     </div>
+
   </footer>
 
-  <!-- Mobile action bar -->
+
+  <!-- MOBILE ACTION BAR -->
   <div class="mobile-bar">
-    <a href="tel:+917903965183">CALL THE CLUB</a>
-    <a href="https://wa.me/917903965183" target="_blank" rel="noopener">WHATSAPP</a>
+
+    <a href="tel:+917903965183">
+      CALL THE CLUB
+    </a>
+
+    <a
+      href="https://wa.me/917903965183"
+      target="_blank"
+      rel="noopener"
+    >
+      WHATSAPP
+    </a>
+
   </div>
 
-  <!-- Image Lightbox -->
+
+  <!-- IMAGE LIGHTBOX -->
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="closeLightbox" aria-label="Close image">×</button>
-    <img id="lightboxImage" src="" alt="Gym gallery image">
+
+    <button
+      class="lightbox-close"
+      id="closeLightbox"
+      aria-label="Close image"
+    >×</button>
+
+    <img
+      id="lightboxImage"
+      src=""
+      alt="Gym gallery preview"
+    >
+
   </div>
+
 
   <script>
-    // Mobile navigation
+    /* =================================
+       MOBILE NAVIGATION
+    ================================= */
+
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
 
     menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-      menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuBtn.textContent = isOpen ? "×" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+      document.body.classList.toggle("menu-open", isOpen);
+
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
+
       link.addEventListener("click", () => {
+
         navLinks.classList.remove("open");
         menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+
+        document.body.classList.remove("menu-open");
+
       });
+
     });
 
-    // WhatsApp enquiry form
-    document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+
+    /* =================================
+       WHATSAPP ENQUIRY FORM
+    ================================= */
+
+    const enquiryForm = document.getElementById("enquiryForm");
+
+    enquiryForm.addEventListener("submit", function(event) {
+
       event.preventDefault();
 
       const name = document.getElementById("fullName").value.trim();
@@ -1027,39 +2081,119 @@ Message: ${message || "Please share more details."}
 Thank you.`;
 
       const whatsappURL =
-        "https://wa.me/917903965183?text=" + encodeURIComponent(whatsappMessage);
+        "https://wa.me/917903965183?text=" +
+        encodeURIComponent(whatsappMessage);
 
       window.open(whatsappURL, "_blank", "noopener");
+
     });
 
-    // Gallery lightbox
+
+    /* =================================
+       GALLERY LIGHTBOX
+    ================================= */
+
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
+    const closeLightboxBtn = document.getElementById("closeLightbox");
 
     document.querySelectorAll(".gallery-item img").forEach(img => {
+
       img.addEventListener("click", () => {
+
         lightboxImage.src = img.src;
         lightbox.classList.add("active");
+
       });
+
     });
 
     function closeLightbox() {
+
       lightbox.classList.remove("active");
       lightboxImage.src = "";
+
     }
 
-    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+    closeLightboxBtn.addEventListener("click", closeLightbox);
 
     lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) closeLightbox();
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeLightbox();
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+
     });
 
-    // Current year
-    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* =================================
+       SCROLL REVEAL ANIMATION
+    ================================= */
+
+    const revealElements = document.querySelectorAll(
+      ".section-head, .about-image, .about-content, .program-card, .info-panel, .gallery-item, .visit-grid > div"
+    );
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("reveal");
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -35px 0px"
+        }
+      );
+
+      revealElements.forEach(element => {
+        revealObserver.observe(element);
+      });
+
+    }
+
+
+    /* =================================
+       FOOTER YEAR
+    ================================= */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
   </script>
+
 </body>
 </html>
